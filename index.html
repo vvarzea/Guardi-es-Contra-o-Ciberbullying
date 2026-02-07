@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Guardiões Contra o Ciberbullying 💻🛡️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --azul: #2563eb;
+      --azul-claro: #bfdbfe;
+      --roxo: #7c3aed;
+      --rosa: #f472b6;
+      --amarelo: #facc15;
+      --verde: #22c55e;
+      --vermelho: #ef4444;
+      --cinza-fundo: #f3f4f6;
+      --cinza-texto: #4b5563;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #e0f2fe, #eef2ff 45%, #e5e7eb 100%);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      color: #111827;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1100px;
+      margin: 20px;
+      background: #ffffff;
+      border-radius: 26px;
+      box-shadow: 0 16px 40px rgba(15,23,42,0.2);
+      border: 1px solid #e5e7eb;
+      padding: 22px 22px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-ribbon {
+      position: absolute;
+      inset: 0;
+      height: 90px;
+      background: linear-gradient(90deg, #93c5fd, #f9a8d4, #a5b4fc);
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    /* CABEÇALHO */
+    header {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 16px;
+      z-index: 1;
+    }
+
+    @media (max-width: 800px) {
+      header {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .side-visual {
+        justify-content: center;
+      }
+    }
+
+    .title-block h1 {
+      margin: 0 0 6px;
+      font-size: clamp(2rem, 2.4rem, 2.6rem);
+      background: linear-gradient(90deg, var(--azul), #3b82f6);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+
+    .title-badge {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: inline-flex;
+    }
+
+    .subtitle { margin: 4px 0 8px; color: var(--cinza-texto); }
+
+    .teacher-tag {
+      background: #eff6ff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 0.9rem;
+    }
+
+    /* ROBÔ (zona direita) */
+    .side-visual {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    /* ================= VANBERTO (só o robô, sem balão) ================= */
+    .vb-robot-only {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #eff6ff, #60a5fa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(37,99,235,0.45);
+    }
+
+    .vb-robot-only svg {
+      width: 86px;
+      height: 86px;
+      animation: vbFloat 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 14px #7dd3fc);
+    }
+
+    .vb-eyelid {
+      transform-origin: 40px 23px;
+      animation: vbBlink 5s ease-in-out infinite;
+    }
+
+    #vb-arm {
+      transform-origin: 63px 44px;
+      animation: waveVB 1.5s ease-in-out infinite;
+    }
+
+    @keyframes vbFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes vbBlink {
+      0%,92%,100% { transform: scaleY(0); }
+      95% { transform: scaleY(1); }
+    }
+
+    @keyframes waveVB {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(-18deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* ZONA CENTRAL */
+    main {
+      background: var(--cinza-fundo);
+      border-radius: 22px;
+      padding: 16px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .hint-banner {
+      background:#fef9c3;
+      border-radius:999px;
+      padding:10px 14px;
+      margin-bottom:12px;
+      border:1px solid #facc15;
+      color:#854d0e;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    #screen-menu { display:block; }
+    #screen-quiz { display:none; }
+
+    /* MENU */
+    .menu-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .menu-sub {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      color: var(--cinza-texto);
+    }
+
+    .cycle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .cycle-card {
+      border-radius: 18px;
+      padding: 14px 14px 16px;
+      border: 1px solid #e5e7eb;
+      cursor: pointer;
+      transition: 0.16s ease-in-out;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(15,23,42,0.18);
+    }
+
+    .cycle-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(15,23,42,0.28);
+    }
+
+    .cycle-card-1c {
+      background: linear-gradient(135deg,#22c55e,#16a34a);
+    }
+
+    .cycle-card-2c {
+      background: linear-gradient(135deg,#6366f1,#7c3aed);
+    }
+
+    .cycle-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .cycle-pill-1c {
+      background: rgba(220,252,231,0.9);
+      color: #166534;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .cycle-pill-2c {
+      background: rgba(237,233,254,0.9);
+      color: #4c1d95;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* QUIZ */
+    .quiz-top-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .cycle-label {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .cycle-label-1c { color:#15803d; }
+    .cycle-label-2c { color:#5b21b6; }
+
+    .score-box {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-inner {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--azul), var(--roxo));
+      transition: width .2s;
+    }
+
+    .rule-tag {
+      background: #eef2ff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: #3730a3;
+    }
+
+    .card-quiz {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 800px) {
+      .card-quiz {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .scenario-wrapper {
+      position: relative;
+      margin-top: 16px;
+    }
+
+    .scenario-box {
+      background:#e0f2fe;
+      padding:18px;
+      border-radius:18px;
+      border:1px solid #bfdbfe;
+      font-size:1.1rem;
+      line-height:1.5;
+      position:relative;
+    }
+
+    .scenario-box::before {
+      content: "📘 Situação Online";
+      position: absolute;
+      top: -14px;
+      left: 14px;
+      background: #ffffff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: .75rem;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .rule-mini-card {
+      background:#fefce8;
+      border:1px solid #facc15;
+      border-radius:18px;
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .answer-row {
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+      gap:12px;
+    }
+
+    .btn-answer {
+      border:none;
+      padding:12px;
+      border-radius:999px;
+      font-size:1.1rem;
+      font-weight:700;
+      cursor:pointer;
+      color:white;
+      box-shadow:0 10px 24px rgba(0,0,0,0.15);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+    }
+
+    .btn-answer:hover {
+      transform: translateY(-2px);
+      box-shadow:0 14px 28px rgba(0,0,0,0.2);
+      filter: brightness(1.05);
+    }
+
+    .btn-good { background: linear-gradient(135deg,#22c55e,#16a34a); }
+    .btn-bad  { background: linear-gradient(135deg,#ef4444,#b91c1c); }
+
+    .feedback {
+      display:none;
+      margin-top:16px;
+      padding:12px;
+      border-radius:14px;
+      font-size:1rem;
+    }
+
+    .feedback.correct {
+      display:block;
+      background:#eaffea;
+      border-left:6px solid #16a34a;
+    }
+
+    .feedback.wrong {
+      display:block;
+      background:#fff1f2;
+      border-left:6px solid #dc2626;
+    }
+
+    .btn-next {
+      margin-top:14px;
+      padding:10px 16px;
+      background:#111827;
+      color:white;
+      border:none;
+      border-radius:999px;
+      display:none;
+      cursor:pointer;
+    }
+
+    .btn-next:hover {
+      filter: brightness(1.1);
+    }
+
+    .end-box {
+      display:none;
+      margin-top:20px;
+      padding:16px;
+      background:#fef9c3;
+      border-left:6px solid #facc15;
+      border-radius:18px;
+      font-size:1rem;
+    }
+
+    .btn-small-solid {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg,#3b82f6,#2563eb);
+      color: #ffffff;
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(37,99,235,0.35);
+    }
+
+    .btn-small-solid:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-home {
+      font-size: 1.6rem;
+      padding: 6px 14px;
+      border-radius: 16px;
+      margin-left: auto;
+      display: block;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="top-ribbon"></div>
+
+  <header>
+    <div class="title-block">
+      <div class="title-badge">🛡️ Protege-te do Ciberbullying</div>
+      <h1>Guardiões Contra o Ciberbullying</h1>
+      <p class="subtitle">
+        Aprende a reconhecer comportamentos de ciberbullying, a proteger-te e a ser um amigo que ajuda os outros na Internet.
+      </p>
+      <div class="teacher-tag">
+        👩‍🏫 A <strong>Professora Vanda Várzea</strong> lembra: online também temos de ser gentis, pedir ajuda e nunca ficar sozinhos com o problema.
+      </div>
+    </div>
+
+    <div class="side-visual">
+      <!-- VANBERTO (sem balão) -->
+      <div class="vb-robot-only" aria-label="Robô Vanberto">
+        <svg viewBox="0 0 80 80" role="img">
+          <defs>
+            <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e5f2ff"/>
+              <stop offset="100%" stop-color="#bfdbfe"/>
+            </linearGradient>
+            <linearGradient id="visorGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+
+          <circle cx="40" cy="40" r="34" fill="rgba(147,197,253,0.35)"/>
+          <rect x="18" y="30" width="44" height="32" rx="14" fill="url(#bodyGrad)"/>
+          <circle cx="40" cy="46" r="7" fill="#9ca3af"/>
+
+          <rect x="22" y="10" width="36" height="26" rx="13" fill="url(#bodyGrad)"/>
+          <rect x="26" y="15" width="28" height="16" rx="8" fill="url(#visorGrad)"/>
+          <rect class="vb-eyelid" x="26" y="15" width="28" height="16" rx="8"
+                fill="#e5f2ff" opacity="0.9"/>
+
+          <circle cx="33" cy="23" r="2.5" fill="#0f172a"/>
+          <circle cx="47" cy="23" r="2.5" fill="#0f172a"/>
+
+          <line x1="40" y1="10" x2="40" y2="4" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="40" cy="3" r="2.5" fill="#38bdf8"/>
+
+          <rect x="12" y="34" width="6" height="20" rx="3" fill="#e5e7eb"/>
+          <rect id="vb-arm" x="62" y="34" width="6" height="20" rx="3" fill="#e5e7eb"/>
+
+          <rect x="22" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+          <rect x="46" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="hint-banner">
+      💡 Dica: se uma mensagem, foto ou vídeo te deixa triste, envergonhado ou com medo, isso pode ser ciberbullying. Não é culpa tua. Fala sempre com um adulto de confiança.
+    </div>
+
+    <!-- MENU -->
+    <section id="screen-menu">
+      <h2 class="menu-title">Escolhe a tua missão de proteção</h2>
+      <p class="menu-sub">
+        Cada missão tem exemplos adaptados à idade. No fim, vais saber melhor como agir perante o ciberbullying.
+      </p>
+
+      <div class="cycle-grid">
+        <div class="cycle-card cycle-card-1c" id="btn-1c">
+          <div class="cycle-header">
+            <span>1.º Ciclo · Detectar Ciberbullying</span>
+            <span class="cycle-pill-1c">6–10 anos 🌈</span>
+          </div>
+        </div>
+
+        <div class="cycle-card cycle-card-2c" id="btn-2c">
+          <div class="cycle-header">
+            <span>2.º Ciclo · Situações Reais de Ciberbullying</span>
+            <span class="cycle-pill-2c">10–12 anos 🚀</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="screen-quiz">
+
+      <button class="btn-small-solid btn-home" id="btn-back-menu">🏠</button>
+
+      <div class="quiz-top-row">
+        <div class="cycle-label" id="cycle-label"></div>
+        <div class="score-box" id="score-box"></div>
+      </div>
+
+      <div class="progress-bar"><div class="progress-inner" id="progress-inner"></div></div>
+
+      <div class="rule-tag" id="rule-tag">📌 Regra Anti-Ciberbullying</div>
+
+      <div class="card-quiz">
+        <div class="scenario-wrapper">
+          <div class="scenario-box" id="scenario-box"></div>
+        </div>
+
+        <div class="rule-mini-card">
+          <h3 id="rule-title"></h3>
+          <p id="rule-description"></p>
+
+          <div class="answer-row">
+            <button class="btn-answer btn-good" data-answer="boa">👍 Ajuda a combater o ciberbullying</button>
+            <button class="btn-answer btn-bad" data-answer="ma">⚠️ É ciberbullying</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+      <button class="btn-next" id="btn-next">Próxima situação ▶</button>
+
+      <div class="end-box" id="end-box">
+        <h2>🏁 Fim da Missão Contra o Ciberbullying</h2>
+        <p id="end-text"></p>
+        <div style="font-size:1.4rem;" id="end-stars">☆☆☆</div>
+        <button id="btn-restart" class="btn-next">🔁 Jogar novamente</button>
+        <button id="btn-go-menu" class="btn-next">🏠 Menu inicial</button>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- SCRIPT -->
+<script>
+  // --- Dados das situações (1.º Ciclo) ---
+  const situations1c = [
+    {
+      ruleNumber: 1,
+      ruleTitle: "Não gozar nem insultar online",
+      ruleShort: "O que magoa ao vivo também magoa no ecrã.",
+      chips: ["Respeito", "Palavras gentis"],
+      type: "ma",
+      text: "😈 Num chat da turma escrevem sobre um colega: «És feio e ninguém gosta de ti». Todos riem.",
+      explanation: "Mensagens a gozar e a magoar um colega são ciberbullying."
+    },
+    {
+      ruleNumber: 2,
+      ruleTitle: "Envia mensagens que ajudam",
+      ruleShort: "As tuas palavras podem confortar.",
+      chips: ["Amizade", "Apoio"],
+      type: "boa",
+      text: "🤝 Vês que alguém está a ser gozado num grupo e escreves: «Pára, isso não é engraçado. Ele também merece respeito».",
+      explanation: "Defender o colega mostra que não aceitas o ciberbullying."
+    },
+    {
+      ruleNumber: 3,
+      ruleTitle: "Não partilhar fotos para gozar",
+      ruleShort: "Fotos não são brinquedos.",
+      chips: ["Privacidade", "Respeito"],
+      type: "ma",
+      text: "📸 Um colega envia uma foto de outro colega a chorar e dizem para partilhares em vários grupos para rir.",
+      explanation: "Partilhar fotos para humilhar alguém é ciberbullying."
+    },
+    {
+      ruleNumber: 4,
+      ruleTitle: "Guardar provas e pedir ajuda",
+      ruleShort: "Não fiques sozinho com o problema.",
+      chips: ["Provas", "Adulto de confiança"],
+      type: "boa",
+      text: "📱 Recebes mensagens feias várias vezes. Fazes capturas de ecrã e mostras a um adulto de confiança.",
+      explanation: "Guardar provas e pedir ajuda é a melhor atitude."
+    },
+    {
+      ruleNumber: 5,
+      ruleTitle: "Não participar em grupos para gozar",
+      ruleShort: "Sair também é dizer não.",
+      chips: ["Coragem", "Empatia"],
+      type: "ma",
+      text: "💬 Criam um grupo só para gozar um colega e tu ficas lá a ler, a pôr risos e a enviar emojis a rir.",
+      explanation: "Mesmo sem escrever insultos, alinhar no gozo é ciberbullying."
+    },
+    {
+      ruleNumber: 6,
+      ruleTitle: "Bloquear quem te magoa",
+      ruleShort: "Não tens de aturar mensagens más.",
+      chips: ["Segurança", "Limites"],
+      type: "boa",
+      text: "🚫 Um desconhecido manda mensagens assustadoras num jogo. Tu bloqueias o utilizador e avisas um adulto.",
+      explanation: "Bloquear e pedir ajuda ajuda a parar o ciberbullying."
+    },
+    {
+      ruleNumber: 7,
+      ruleTitle: "Não inventar boatos online",
+      ruleShort: "Boatos magoam de verdade.",
+      chips: ["Verdade", "Responsabilidade"],
+      type: "ma",
+      text: "📲 Inventas uma história sobre um colega e escreves no grupo: «Ele fez isto...» só para ver a reacção dos outros.",
+      explanation: "Inventar histórias sobre alguém é uma forma de ciberbullying."
+    },
+    {
+      ruleNumber: 8,
+      ruleTitle: "Falar com a Professora Vanda Várzea",
+      ruleShort: "Ela pode ajudar-te a resolver.",
+      chips: ["Confiança", "Apoio na escola"],
+      type: "boa",
+      text: "🆘 Ficas triste com mensagens que recebeste. No dia seguinte falas com a Professora Vanda Várzea.",
+      explanation: "Falar com um adulto na escola é uma atitude muito importante."
+    },
+    {
+      ruleNumber: 9,
+      ruleTitle: "Não responder com mais insultos",
+      ruleShort: "Responder com calma é proteger-te.",
+      chips: ["Autocontrolo", "Segurança"],
+      type: "boa",
+      text: "😤 Um colega manda-te uma mensagem a chamar-te nomes. Estás chateado, mas não respondes, sais da conversa e avisas um adulto.",
+      explanation: "Não responder e pedir ajuda é melhor do que devolver o insulto."
+    },
+    {
+      ruleNumber: 10,
+      ruleTitle: "Não usar emojis para humilhar",
+      ruleShort: "Emojis também podem magoar.",
+      chips: ["Cuidar dos sentimentos", "Respeito"],
+      type: "ma",
+      text: "🤣 Num vídeo de um colega a cair, enches os comentários de emojis a rir para o envergonhar.",
+      explanation: "Usar emojis para gozar alguém também é ciberbullying."
+    }
+  ];
+
+  // --- Dados das situações (2.º Ciclo) ---
+  const situations2c = [
+    {
+      ruleNumber: 1,
+      ruleTitle: "Não criar grupos para excluir",
+      ruleShort: "Exclusão intencional também é ciberbullying.",
+      chips: ["Inclusão", "Respeito"],
+      type: "ma",
+      text: "📵 A turma tem um grupo de chat. Criam outro grupo sem um colega e lá dentro mandam mensagens a gozar com ele.",
+      explanation: "Exclusão e gozo num grupo privado são formas de ciberbullying."
+    },
+    {
+      ruleNumber: 2,
+      ruleTitle: "Não reenviar prints que magoam",
+      ruleShort: "Reenviar também é participar.",
+      chips: ["Responsabilidade", "Empatia"],
+      type: "ma",
+      text: "📸 Recebes um print de uma conversa onde estão a insultar uma colega e reenvias para mais amigos a dizer: «Vejam isto!».",
+      explanation: "Reenviar conteúdos que humilham alguém alimenta o ciberbullying."
+    },
+    {
+      ruleNumber: 3,
+      ruleTitle: "Denunciar e bloquear",
+      ruleShort: "Usar as ferramentas de segurança ajuda-te.",
+      chips: ["Denúncia", "Proteção"],
+      type: "boa",
+      text: "🚫 Numa rede social alguém cria uma conta falsa para te ofender. Tu denuncias a conta, bloqueias e avisas os teus pais.",
+      explanation: "Denunciar, bloquear e falar com adultos é a atitude certa."
+    },
+    {
+      ruleNumber: 4,
+      ruleTitle: "Não usar o telemóvel para ameaçar",
+      ruleShort: "Ameaças online são graves.",
+      chips: ["Respeito", "Segurança"],
+      type: "ma",
+      text: "⚠️ Depois de uma discussão na escola, alguém escreve: «Se amanhã voltas a falar, vais ver o que te acontece».",
+      explanation: "Mensagens de ameaça são ciberbullying e podem ser crime."
+    },
+    {
+      ruleNumber: 5,
+      ruleTitle: "Apoiar quem está a ser atacado",
+      ruleShort: "Não sejas espectador silencioso.",
+      chips: ["Coragem", "Amizade"],
+      type: "boa",
+      text: "🤍 Num grupo gozam um colega. Tu escreves que aquilo é errado, sais do grupo e mais tarde falas com ele a oferecer ajuda.",
+      explanation: "Apoiar a vítima e recusar participar ajuda a quebrar o ciclo."
+    },
+    {
+      ruleNumber: 6,
+      ruleTitle: "Não partilhar dados pessoais de colegas",
+      ruleShort: "Privacidade é segurança.",
+      chips: ["Dados pessoais", "Internet segura"],
+      type: "ma",
+      text: "📍 Partilhas no grupo o número de telemóvel de um colega sem lhe perguntar, para os outros lhe enviarem mensagens a gozar.",
+      explanation: "Divulgar contactos de alguém para ser incomodado é ciberbullying."
+    },
+    {
+      ruleNumber: 7,
+      ruleTitle: "Guardar mensagens como prova",
+      ruleShort: "Podem ser importantes para resolver o problema.",
+      chips: ["Provas", "Ajuda adulta"],
+      type: "boa",
+      text: "📂 Um colega recebe insultos repetidos. Tu aconselhas a não apagar as mensagens e a mostrar a um adulto.",
+      explanation: "Guardar provas ajuda pais e escola a agir contra o ciberbullying."
+    },
+    {
+      ruleNumber: 8,
+      ruleTitle: "Não fazer piadas sobre aparência",
+      ruleShort: "Comentários sobre o corpo podem ferir muito.",
+      chips: ["Respeito", "Cuidado"],
+      type: "ma",
+      text: "😒 Escreves num comentário: «Com essa cara, nunca vais arranjar amigos».",
+      explanation: "Comentários maldosos sobre o corpo ou aparência são ciberbullying."
+    },
+    {
+      ruleNumber: 9,
+      ruleTitle: "Pedir ajuda a um adulto de confiança",
+      ruleShort: "Não tens de resolver tudo sozinho.",
+      chips: ["Confiança", "Segurança"],
+      type: "boa",
+      text: "🆘 Andas há dias a receber mensagens de gozo. Contas aos teus pais e à Professora Vanda Várzea o que está a acontecer.",
+      explanation: "Partilhar com adultos é essencial para parar o ciberbullying."
+    },
+    {
+      ruleNumber: 10,
+      ruleTitle: "Pensar antes de comentar",
+      ruleShort: "Uma frase pode marcar alguém para sempre.",
+      chips: ["Reflexão", "Responsabilidade"],
+      type: "boa",
+      text: "⌛ Estavas prestes a escrever um comentário cruel num vídeo de um colega, mas pensas melhor e decides não o fazer.",
+      explanation: "Escolher não publicar comentários maldosos evita magoar e evita ciberbullying."
+    }
+  ];
+
+  // --- Estado do Jogo ---
+  let currentCycle = null;
+  let activeSituations = [];
+  let order = [];
+  let index = 0;
+  let score = 0;
+
+  const screenMenu = document.getElementById("screen-menu");
+  const screenQuiz = document.getElementById("screen-quiz");
+
+  const btn1c = document.getElementById("btn-1c");
+  const btn2c = document.getElementById("btn-2c");
+  const btnBackMenu = document.getElementById("btn-back-menu");
+  const btnNext = document.getElementById("btn-next");
+  const btnRestart = document.getElementById("btn-restart");
+  const btnGoMenu = document.getElementById("btn-go-menu");
+
+  const cycleLabel = document.getElementById("cycle-label");
+  const scoreBox = document.getElementById("score-box");
+  const progressInner = document.getElementById("progress-inner");
+  const ruleTag = document.getElementById("rule-tag");
+  const scenarioBox = document.getElementById("scenario-box");
+  const ruleTitle = document.getElementById("rule-title");
+  const ruleDescription = document.getElementById("rule-description");
+  const feedback = document.getElementById("feedback");
+  const endBox = document.getElementById("end-box");
+  const endText = document.getElementById("end-text");
+  const endStars = document.getElementById("end-stars");
+
+  const answerButtons = document.querySelectorAll(".btn-answer");
+
+  // --- SOM (acerto / erro) suave ---
+  let audioCtx = null;
+
+  function playBeep(type) {
+    try {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const now = audioCtx.currentTime;
+
+      if (type === "correct") {
+        osc.frequency.setValueAtTime(1200, now);
+        osc.type = "triangle";
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.2, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+      } else {
+        osc.frequency.setValueAtTime(180, now);
+        osc.type = "square";
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.15, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.20);
+      }
+
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    } catch (e) {
+      console.warn("Som não disponível:", e);
+    }
+  }
+
+  // --- Iniciar ciclo ---
+  btn1c.addEventListener("click", () => startCycle("1c"));
+  btn2c.addEventListener("click", () => startCycle("2c"));
+
+  btnBackMenu.addEventListener("click", () => {
+    currentCycle = null;
+    screenQuiz.style.display = "none";
+    screenMenu.style.display = "block";
+    endBox.style.display = "none";
+  });
+
+  btnNext.addEventListener("click", () => {
+    index++;
+    if (index < activeSituations.length) loadSituation();
+    else showEnd();
+  });
+
+  btnRestart.addEventListener("click", () => startCycle(currentCycle));
+  btnGoMenu.addEventListener("click", () => {
+    screenQuiz.style.display = "none";
+    screenMenu.style.display = "block";
+  });
+
+  answerButtons.forEach(btn => {
+    btn.addEventListener("click", () => handleAnswer(btn.dataset.answer));
+  });
+
+  function startCycle(cycle) {
+    currentCycle = cycle;
+    activeSituations = cycle === "1c" ? situations1c : situations2c;
+
+    index = 0;
+    score = 0;
+
+    screenMenu.style.display = "none";
+    screenQuiz.style.display = "block";
+    endBox.style.display = "none";
+    btnNext.style.display = "none";
+    feedback.style.display = "none";
+
+    cycleLabel.textContent =
+      cycle === "1c"
+        ? "🎮 Missão Contra o Ciberbullying – 1.º Ciclo"
+        : "🚀 Missão Contra o Ciberbullying – 2.º Ciclo";
+
+    cycleLabel.className = "cycle-label";
+    cycleLabel.classList.add(cycle === "1c" ? "cycle-label-1c" : "cycle-label-2c");
+
+    shuffleOrder();
+    loadSituation();
+  }
+
+  function shuffleOrder() {
+    order = Array.from(activeSituations.keys());
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+  }
+
+  function loadSituation() {
+    const sit = activeSituations[order[index]];
+
+    scenarioBox.textContent = sit.text;
+
+    ruleTag.textContent = `📌 Regra ${sit.ruleNumber} · ${sit.ruleTitle}`;
+    ruleTitle.textContent = sit.ruleTitle;
+    ruleDescription.textContent = sit.ruleShort;
+
+    scoreBox.textContent = `Situação ${index + 1} de ${activeSituations.length} · Pontos: ${score} ⭐`;
+
+    progressInner.style.width = `${(index / activeSituations.length) * 100}%`;
+
+    feedback.style.display = "none";
+    btnNext.style.display = "none";
+
+    answerButtons.forEach(btn => btn.disabled = false);
+  }
+
+  function handleAnswer(ans) {
+    const sit = activeSituations[order[index]];
+
+    answerButtons.forEach(btn => btn.disabled = true);
+
+    if (ans === sit.type) {
+      score++;
+      feedback.className = "feedback correct";
+      feedback.textContent = "✔️ Boa escolha! " + sit.explanation;
+      playBeep("correct");
+    } else {
+      feedback.className = "feedback wrong";
+      feedback.textContent = "⚠️ Atenção! " + sit.explanation;
+      playBeep("wrong");
+    }
+
+    feedback.style.display = "block";
+
+    if (index < activeSituations.length - 1) {
+      btnNext.style.display = "inline-block";
+    } else {
+      progressInner.style.width = "100%";
+      showEnd();
+    }
+  }
+
+  function showEnd() {
+    endBox.style.display = "block";
+    btnNext.style.display = "none";
+
+    const total = activeSituations.length;
+    const percent = Math.round((score / total) * 100);
+
+    if (percent === 100) {
+      endText.textContent =
+        "🎉 Fantástico! Reconheceste todas as situações. És um verdadeiro Guardião Contra o Ciberbullying!";
+      endStars.textContent = "⭐⭐⭐";
+    } else if (percent >= 70) {
+      endText.textContent =
+        "👏 Muito bem! Já distingues a maior parte das situações de ciberbullying e sabes como agir!";
+      endStars.textContent = "⭐⭐☆";
+    } else {
+      endText.textContent =
+        "🙂 O importante é aprender. Volta a jogar para te tornares ainda melhor a combater o ciberbullying!";
+      endStars.textContent = "⭐☆☆";
+    }
+  }
+</script>
+
+</body>
+</html>
